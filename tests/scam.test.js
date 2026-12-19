@@ -1,0 +1,44 @@
+const test = require('node:test'), assert = require('node:assert');
+const { analyze, extractUrls } = require('../scam.js');
+const lv = t => analyze(t).level, ids = t => analyze(t).findings.map(f => f.id || f.name);
+
+const SCAM = [
+  '[CJ대한통운] 주소 불명으로 배송 보류. 확인: http://cj-logis.top/a1',
+  '엄마 나 폰 액정 깨져서 수리 맡겼어. 이 번호로 문자 줘. 급하게 상품권 좀 사줘',
+  '검찰청 사건번호 2026-1234 귀하의 계좌가 대포통장으로 사용되었습니다. 안전계좌로 자금 이체하세요',
+  '저금리 대환대출 승인되었습니다. 보증보험료 30만원 선입금 후 즉시 지급',
+  '[국세청] 미수령 환급금 안내 http://bit.ly/3abcd 오늘까지 신청',
+  'VIP 리딩방 입장 - 수익 보장 월 30% 상장 직전 코인',
+  '보안 앱 설치 후 원격 지원 받으세요 http://192.168.3.4/app.apk',
+  '안전결제 링크 보내드릴게요 http://naver-pay-safe.xyz 먼저 입금 부탁',
+];
+const OK = [
+  '내일 점심 같이 먹을래? 12시에 회사 앞에서 보자',
+  '회의 자료 첨부했습니다. 3.5 버전 기준이고 report.pdf 참고하세요',
+  '오늘 저녁 7시에 학부모 상담입니다. 늦지 않게 오세요',
+  '주문하신 상품이 출고되었습니다. 앱에서 배송 조회 가능합니다',
+];
+
+test('사기 예시는 mid 이상', () => { for (const t of SCAM) assert.ok(['mid', 'high'].includes(lv(t)), t + ' → ' + lv(t) + ' ' + analyze(t).score); });
+test('평범한 문장은 low 이하', () => { for (const t of OK) assert.ok(['none', 'low'].includes(lv(t)), t + ' → ' + lv(t) + ' ' + analyze(t).score); });
+test('원격·안전계좌는 단독으로도 mid 이상', () => {
+  assert.ok(['mid', 'high'].includes(lv('팀뷰어 설치해 주세요')));
+  assert.ok(['mid', 'high'].includes(lv('안전계좌로 옮기세요')));
+});
+test('빈 입력·이상한 입력', () => {
+  assert.equal(analyze('').level, 'empty'); assert.equal(analyze(null).level, 'empty'); assert.equal(analyze('   ').level, 'empty');
+  assert.doesNotThrow(() => analyze('a'.repeat(100000)));
+});
+test('링크 추출: 숫자·파일 이름은 링크가 아니다', () => {
+  assert.deepEqual(extractUrls('버전 3.5 report.pdf 참고').map(u => u.host), []);
+  assert.deepEqual(extractUrls('접속 https://bit.ly/x1 입니다.').map(u => u.host), ['bit.ly']);
+});
+test('공식 도메인은 가짜 흉내로 잡지 않는다', () => {
+  assert.ok(!ids('https://www.naver.com 에서 확인하세요').includes('유명 이름을 흉내 낸 주소'));
+  assert.ok(ids('http://naver-login.xyz/a').includes('유명 이름을 흉내 낸 주소'));
+});
+test('점수는 0~100, 신호가 많을수록 오른다', () => {
+  const a = analyze('택배'), b = analyze('택배 주소 불명 http://bit.ly/a 지금 즉시 인증번호 알려주세요');
+  assert.ok(a.score >= 0 && b.score <= 100 && b.score > a.score);
+});
+test('같은 입력은 같은 결과', () => { assert.deepEqual(analyze(SCAM[0]), analyze(SCAM[0])); });
