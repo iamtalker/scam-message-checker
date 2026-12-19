@@ -67,11 +67,16 @@
   // 하나의 문자에서 신호를 모은다. 합산은 1-Π(1-p) 로 해서 많이 겹칠수록 100에 가까워진다.
   function analyze(text) {
     text = String(text == null ? '' : text);
-    const norm = text.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim();
+    const norm = text.normalize('NFKC').replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim();
+    // 글자 사이에 점·공백·기호를 끼워 넣어 검사를 피하는 문자를 위해, 한글 사이의 구분 기호를 뺀 사본도 같이 본다.
+    const squashed = norm
+      .replace(/(?<=[가-힣])[.\-~_*·•,\/\\|^]+(?=[가-힣])/g, '')
+      // 한 글자씩 띄운 낱말("대 출 승 인")만 붙인다. 보통 띄어쓰기는 건드리지 않는다.
+      .replace(/(?<![가-힣])(?:[가-힣] ){2,}[가-힣](?![가-힣])/g, m => m.replace(/ /g, ''));
     if (!norm) return { score: 0, level: 'empty', findings: [], advice: [] };
     const findings = [];
     for (const s of SIGNALS) {
-      const m = norm.match(s.re);
+      const m = norm.match(s.re) || (squashed !== norm ? squashed.match(s.re) : null);
       if (m) findings.push({ id: s.id, name: s.name, w: s.w, why: s.why, detail: m[0].slice(0, 40) });
     }
     for (const l of linkFindings(norm)) findings.push(l);

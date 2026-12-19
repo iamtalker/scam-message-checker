@@ -61,3 +61,8 @@ test('인증번호를 알려 달라는 요청만 잡는다', () => {
   assert.ok(['mid', 'high'].includes(lv('인증번호 6자리 지금 바로 알려주세요')));
   assert.ok(['none', 'low'].includes(lv('인증번호 123456')));
 });
+test('글자 사이에 기호·공백을 끼운 문자도 잡는다', () => {
+  for (const t of ['안.전.계.좌 로 이체하세요', '대 출 승 인 되 었 습 니 다 선 입 금 필 요', '검-찰 수사관입니다 대포통장', '리~딩~방 수익 보장'])
+    assert.ok(['mid', 'high'].includes(lv(t)), t + ' → ' + lv(t));
+  assert.ok(['none', 'low'].includes(lv('오늘 저녁 같이 먹자. 그리고 내일 보자')));
+});
