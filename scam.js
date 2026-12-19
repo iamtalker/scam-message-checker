@@ -102,6 +102,6 @@
     high: ['사기로 보입니다. 즉시 통화를 끊고 링크·앱을 열지 마세요. 돈을 보냈다면 바로 112와 해당 은행에 지급정지를 요청하세요.', '이미 앱을 설치했다면 비행기 모드로 바꾸고 삭제한 뒤 118(KISA)로 상담하세요.', '신고·상담: 경찰 112 · 금융감독원 1332 · 한국인터넷진흥원 118 · 사이버범죄 신고 ecrm.police.go.kr'],
   };
 
-  const api = { analyze, extractUrls, SIGNALS };
+  const api = { analyze, extractUrls, SIGNALS, SHORTENERS, RISKY_TLD, BRANDS, ADVICE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Scam = api;
 })(typeof self !== 'undefined' ? self : this);

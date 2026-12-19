@@ -1,0 +1,549 @@
+[
+ {
+  "text": "[CJ대한통운] 주소 불명으로 배송 보류. 확인: http://cj-logis.top/a1",
+  "score": 78,
+  "level": "high",
+  "ids": [
+   "유명 이름을 흉내 낸 주소",
+   "의심스러운 도메인 끝",
+   "링크 + 배송·지원금·긴급 조합",
+   "parcel"
+  ]
+ },
+ {
+  "text": "엄마 나 폰 액정 깨져서 수리 맡겼어. 이 번호로 문자 줘. 급하게 상품권 좀 사줘",
+  "score": 86,
+  "level": "high",
+  "ids": [
+   "giftcard",
+   "familyphone"
+  ]
+ },
+ {
+  "text": "검찰청 사건번호 2026-1234 귀하의 계좌가 대포통장으로 사용되었습니다. 안전계좌로 자금 이체하세요",
+  "score": 91,
+  "level": "high",
+  "ids": [
+   "safeacct",
+   "agency"
+  ]
+ },
+ {
+  "text": "저금리 대환대출 승인되었습니다. 보증보험료 30만원 선입금 후 즉시 지급",
+  "score": 81,
+  "level": "high",
+  "ids": [
+   "usedtrade",
+   "loan",
+   "urgent"
+  ]
+ },
+ {
+  "text": "[국세청] 미수령 환급금 안내 http://bit.ly/3abcd 오늘까지 신청",
+  "score": 83,
+  "level": "high",
+  "ids": [
+   "gov",
+   "단축 링크",
+   "urgent",
+   "링크 + 배송·지원금·긴급 조합",
+   "govname"
+  ]
+ },
+ {
+  "text": "VIP 리딩방 입장 - 수익 보장 월 30% 상장 직전 코인",
+  "score": 55,
+  "level": "mid",
+  "ids": [
+   "invest"
+  ]
+ },
+ {
+  "text": "보안 앱 설치 후 원격 지원 받으세요 http://192.168.3.4/app.apk",
+  "score": 91,
+  "level": "high",
+  "ids": [
+   "remote",
+   "apk 설치 파일 링크"
+  ]
+ },
+ {
+  "text": "[Web발신] 고객님 카드 해외결제 승인 1,290,000원. 본인 아니면 02-1234-5678 로 즉시 연락",
+  "score": 69,
+  "level": "mid",
+  "ids": [
+   "cardalert",
+   "urgent"
+  ]
+ },
+ {
+  "text": "엄마 나야 핸드폰 물에 빠져서 번호 바뀜. 카톡 추가해줘 급해",
+  "score": 60,
+  "level": "mid",
+  "ids": [
+   "familyphone"
+  ]
+ },
+ {
+  "text": "[국민건강보험] 건강검진 결과 확인 http://nhis-kr.cc/x",
+  "score": 77,
+  "level": "high",
+  "ids": [
+   "유명 이름을 흉내 낸 주소",
+   "의심스러운 도메인 끝",
+   "링크 + 배송·지원금·긴급 조합",
+   "govname"
+  ]
+ },
+ {
+  "text": "안녕하세요 팀장님, 거래처 계좌가 변경되었습니다. 새 계좌 국민 123-45-678901 로 이번 대금 송금 부탁드립니다",
+  "score": 50,
+  "level": "mid",
+  "ids": [
+   "bec"
+  ]
+ },
+ {
+  "text": "[국외발신] 친구야 청첩장 보내. 모바일 청첩장 확인 http://wed-card.link/k3",
+  "score": 61,
+  "level": "mid",
+  "ids": [
+   "의심스러운 도메인 끝",
+   "event",
+   "링크 + 배송·지원금·긴급 조합"
+  ]
+ },
+ {
+  "text": "[Web발신] 주민센터입니다. 민방위 훈련 통지서 확인 http://civil-def.cc",
+  "score": 65,
+  "level": "mid",
+  "ids": [
+   "의심스러운 도메인 끝",
+   "notice",
+   "링크 + 배송·지원금·긴급 조합",
+   "govname"
+  ]
+ },
+ {
+  "text": "주식 무료 상담 오픈채팅 입장하시면 오늘의 급등주 알려드립니다",
+  "score": 55,
+  "level": "mid",
+  "ids": [
+   "invest"
+  ]
+ },
+ {
+  "text": "[Web발신] 하이패스 통행료 미납 3,500원. 납부 안 하면 가산금 부과 http://hipass-pay.top/x",
+  "score": 61,
+  "level": "mid",
+  "ids": [
+   "의심스러운 도메인 끝",
+   "unpaid",
+   "링크 + 배송·지원금·긴급 조합"
+  ]
+ },
+ {
+  "text": "[SKT] 고객님 포인트 12,000점이 오늘 소멸됩니다. 사용하기 http://t-point.vip",
+  "score": 61,
+  "level": "mid",
+  "ids": [
+   "의심스러운 도메인 끝",
+   "points",
+   "링크 + 배송·지원금·긴급 조합"
+  ]
+ },
+ {
+  "text": "[Web발신] 해외직구 결제 취소 안내 문의 1566-0000",
+  "score": 55,
+  "level": "mid",
+  "ids": [
+   "cardalert"
+  ]
+ },
+ {
+  "text": "가족 명의 휴대폰 개통 확인 필요. 아니면 02-111-2222 로 연락",
+  "score": 50,
+  "level": "mid",
+  "ids": [
+   "opened"
+  ]
+ },
+ {
+  "text": "안전결제 링크 보내드릴게요 http://naver-pay-safe.xyz 먼저 입금 부탁",
+  "score": 83,
+  "level": "high",
+  "ids": [
+   "usedtrade",
+   "유명 이름을 흉내 낸 주소",
+   "의심스러운 도메인 끝"
+  ]
+ },
+ {
+  "text": "내일 점심 같이 먹을래? 12시에 회사 앞에서 보자",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "회의 자료 첨부했습니다. 3.5 버전 기준이고 report.pdf 참고하세요",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "오늘 저녁 7시에 학부모 상담입니다. 늦지 않게 오세요",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "[Web발신] 인증번호 482913 타인에게 알려주지 마세요",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "[신한은행] 이번 달 카드 결제 예정 금액은 350,000원입니다.",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "회사 보안 정책상 오늘 중으로 비밀번호를 변경해 주세요. 공지사항 참고",
+  "score": 30,
+  "level": "low",
+  "ids": [
+   "urgent"
+  ]
+ },
+ {
+  "text": "결혼합니다! 5월 3일 토요일 오후 2시 롯데호텔. 오셔서 축하해 주세요",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "내일 병원 예약 10시 확인 부탁드립니다. 변경은 병원으로 전화주세요",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "[국민은행] 홍길동님 입금 50,000원 잔액 1,230,000원",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "[국세청] 종합소득세 신고 안내. 홈택스 www.hometax.go.kr 에서 신고하세요",
+  "score": 12,
+  "level": "none",
+  "ids": [
+   "govname"
+  ]
+ },
+ {
+  "text": "네이버 로그인 인증번호 [839201]를 입력해 주세요",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "주문하신 상품이 출고되었습니다. 앱에서 배송 조회 가능합니다",
+  "score": 18,
+  "level": "low",
+  "ids": [
+   "parcel"
+  ]
+ },
+ {
+  "text": "사기 예시는 mid 이상",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "평범한 문장은 low 이하",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "원격·안전계좌는 단독으로도 mid 이상",
+  "score": 94,
+  "level": "high",
+  "ids": [
+   "safeacct",
+   "remote"
+  ]
+ },
+ {
+  "text": "팀뷰어 설치해 주세요",
+  "score": 70,
+  "level": "high",
+  "ids": [
+   "remote"
+  ]
+ },
+ {
+  "text": "안전계좌로 옮기세요",
+  "score": 80,
+  "level": "high",
+  "ids": [
+   "safeacct"
+  ]
+ },
+ {
+  "text": "빈 입력·이상한 입력",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "링크 추출: 숫자·파일 이름은 링크가 아니다",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "버전 3.5 report.pdf 참고",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "접속 https://bit.ly/x1 입니다.",
+  "score": 35,
+  "level": "low",
+  "ids": [
+   "단축 링크"
+  ]
+ },
+ {
+  "text": "공식 도메인은 가짜 흉내로 잡지 않는다",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "https://www.naver.com 에서 확인하세요",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "유명 이름을 흉내 낸 주소",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "점수는 0~100, 신호가 많을수록 오른다",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "택배 주소 불명 http://bit.ly/a 지금 즉시 인증번호 알려주세요",
+  "score": 89,
+  "level": "high",
+  "ids": [
+   "personal",
+   "단축 링크",
+   "urgent",
+   "링크 + 배송·지원금·긴급 조합",
+   "parcel"
+  ]
+ },
+ {
+  "text": "같은 입력은 같은 결과",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "인증번호를 알려 달라는 요청만 잡는다",
+  "score": 60,
+  "level": "mid",
+  "ids": [
+   "personal"
+  ]
+ },
+ {
+  "text": "인증번호 6자리 지금 바로 알려주세요",
+  "score": 72,
+  "level": "high",
+  "ids": [
+   "personal",
+   "urgent"
+  ]
+ },
+ {
+  "text": "인증번호 123456",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "글자 사이에 기호·공백을 끼운 문자도 잡는다",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "안.전.계.좌 로 이체하세요",
+  "score": 80,
+  "level": "high",
+  "ids": [
+   "safeacct"
+  ]
+ },
+ {
+  "text": "대 출 승 인 되 었 습 니 다 선 입 금 필 요",
+  "score": 73,
+  "level": "high",
+  "ids": [
+   "usedtrade",
+   "loan"
+  ]
+ },
+ {
+  "text": "검-찰 수사관입니다 대포통장",
+  "score": 55,
+  "level": "mid",
+  "ids": [
+   "agency"
+  ]
+ },
+ {
+  "text": "리~딩~방 수익 보장",
+  "score": 55,
+  "level": "mid",
+  "ids": [
+   "invest"
+  ]
+ },
+ {
+  "text": "오늘 저녁 같이 먹자. 그리고 내일 보자",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "ＡＮＹＤＥＳＫ 설치 후 접속",
+  "score": 70,
+  "level": "high",
+  "ids": [
+   "remote"
+  ]
+ },
+ {
+  "text": "쿠팡 이벤트 당첨! 상품 수령을 위해 주소 입력 http://coupang-event.vip",
+  "score": 65,
+  "level": "mid",
+  "ids": [
+   "유명 이름을 흉내 낸 주소",
+   "의심스러운 도메인 끝"
+  ]
+ },
+ {
+  "text": "[Web발신] 우체국택배 오늘 14시~16시 방문 예정입니다.",
+  "score": 18,
+  "level": "low",
+  "ids": [
+   "parcel"
+  ]
+ },
+ {
+  "text": "[CJ대한통운] 상품이 배송 출발했습니다. 배송조회: https://www.cjlogistics.com/ko/tool/parcel/tracking",
+  "score": 39,
+  "level": "low",
+  "ids": [
+   "링크 + 배송·지원금·긴급 조합",
+   "parcel"
+  ]
+ },
+ {
+  "text": "[쿠팡] 주문하신 상품이 오늘 도착 예정입니다. https://www.coupang.com/np/orders",
+  "score": 0,
+  "level": "none",
+  "ids": []
+ },
+ {
+  "text": "오늘 저녁 6시 회식 확정. 장소는 https://naver.me/abc123 참고",
+  "score": 35,
+  "level": "low",
+  "ids": [
+   "단축 링크"
+  ]
+ },
+ {
+  "text": "택배 기사입니다. 문 앞에 두었습니다",
+  "score": 18,
+  "level": "low",
+  "ids": [
+   "parcel"
+  ]
+ },
+ {
+  "text": "이번 주 금요일까지 보고서 제출 부탁드립니다. 즉시 회신 주세요",
+  "score": 30,
+  "level": "low",
+  "ids": [
+   "urgent"
+  ]
+ },
+ {
+  "text": "쿠팡 파트너스 알바 모집 일 15만원 카톡 아이디 jobkr77",
+  "score": 45,
+  "level": "mid",
+  "ids": [
+   "jobscam"
+  ]
+ },
+ {
+  "text": "자녀 학교폭력 사건 조사 협조 요청 경찰서 사이버수사대 http://police-cyber.top",
+  "score": 84,
+  "level": "high",
+  "ids": [
+   "agency",
+   "유명 이름을 흉내 낸 주소",
+   "의심스러운 도메인 끝"
+  ]
+ },
+ {
+  "text": "모바일 상품권이 도착했습니다 수락하기 http://gift-box.cc/9",
+  "score": 76,
+  "level": "high",
+  "ids": [
+   "giftcard",
+   "의심스러운 도메인 끝"
+  ]
+ },
+ {
+  "text": "[Web발신] 건강검진 결과 통보서 확인 https://nhis-check.shop/a",
+  "score": 65,
+  "level": "mid",
+  "ids": [
+   "유명 이름을 흉내 낸 주소",
+   "의심스러운 도메인 끝"
+  ]
+ },
+ {
+  "text": "http://192.168.3.4/app.apk 설치하세요",
+  "score": 91,
+  "level": "high",
+  "ids": [
+   "remote",
+   "apk 설치 파일 링크"
+  ]
+ },
+ {
+  "text": "http://xn--naver-abc.com/login 로그인",
+  "score": 45,
+  "level": "mid",
+  "ids": [
+   "유사 문자(퓨니코드) 도메인"
+  ]
+ }
+]
