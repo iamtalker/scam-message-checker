@@ -28,7 +28,7 @@ object Store {
         return (0 until a.length()).map { val o = a.getJSONObject(it); Entry(o.getLong("t"), o.getString("s"), o.getInt("n"), o.getString("l"), o.getString("x"), o.getString("r")) }
     }
 
-    fun add(c: Context, e: Entry) {
+    @Synchronized fun add(c: Context, e: Entry) {
         val a = JSONArray(p(c).getString("history", "[]"))
         val out = JSONArray()
         out.put(JSONObject().put("t", e.time).put("s", e.sender).put("n", e.score).put("l", e.level).put("x", e.text.take(400)).put("r", e.reasons))
