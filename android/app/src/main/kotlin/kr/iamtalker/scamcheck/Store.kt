@@ -15,6 +15,8 @@ object Store {
 
     fun enabled(c: Context) = p(c).getBoolean("enabled", true)
     fun setEnabled(c: Context, v: Boolean) = p(c).edit().putBoolean("enabled", v).apply()
+    fun messengerEnabled(c: Context) = p(c).getBoolean("messenger", true)
+    fun setMessengerEnabled(c: Context, v: Boolean) = p(c).edit().putBoolean("messenger", v).apply()
     /** 이 점수 이상이면 알림. 기본 40(위험), 민감하게는 15(주의). */
     fun threshold(c: Context) = p(c).getInt("threshold", 40)
     fun setThreshold(c: Context, v: Int) = p(c).edit().putInt("threshold", v).apply()

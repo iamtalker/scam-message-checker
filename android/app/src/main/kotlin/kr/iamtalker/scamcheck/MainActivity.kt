@@ -16,6 +16,7 @@ import java.util.Locale
 class MainActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var result: TextView
+    private lateinit var msgStatus: TextView
     private lateinit var list: LinearLayout
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -36,6 +37,13 @@ class MainActivity : Activity() {
         root.addView(CheckBox(this).apply {
             text = "문자 감시 켜기"; isChecked = Store.enabled(this@MainActivity)
             setOnCheckedChangeListener { _, v -> Store.setEnabled(this@MainActivity, v); refresh() }
+        })
+        root.addView(tv("메신저(카카오톡 등) 감시", 16f, true))
+        msgStatus = tv("", 14f); root.addView(msgStatus)
+        root.addView(Button(this).apply { text = "알림 접근 허용 설정 열기"; setOnClickListener { startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } })
+        root.addView(CheckBox(this).apply {
+            text = "카카오톡·텔레그램·라인 등 알림도 검사"; isChecked = Store.messengerEnabled(this@MainActivity)
+            setOnCheckedChangeListener { _, v -> Store.setMessengerEnabled(this@MainActivity, v); refresh() }
         })
         val rg = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
         val strict = RadioButton(this).apply { text = "위험 이상만 알림 (기본, 40점~)"; id = 1 }
@@ -77,6 +85,14 @@ class MainActivity : Activity() {
             else -> "감시 중입니다."
         }
         status.setTextColor(if (status.text.startsWith("감시 중입니다")) color("none") else color("mid"))
+        val listeners = android.provider.Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: ""
+        val granted = listeners.contains(packageName)
+        msgStatus.text = when {
+            !granted -> "알림 접근이 꺼져 있어 메신저는 감시하지 못합니다. 아래 버튼에서 이 앱을 켜 주세요.\n(카톡 설정에서 알림 '메시지 내용 표시'가 꺼져 있으면 내용을 볼 수 없습니다)"
+            !Store.messengerEnabled(this) -> "메신저 감시가 꺼져 있습니다."
+            else -> "메신저 알림을 감시 중입니다. (카카오톡·텔레그램·라인·왓츠앱·메신저·디스코드)"
+        }
+        msgStatus.setTextColor(if (granted && Store.messengerEnabled(this)) color("none") else color("mid"))
         list.removeAllViews()
         val h = Store.history(this)
         if (h.isEmpty()) list.addView(tv("아직 경고가 없습니다.", 14f))
