@@ -57,6 +57,22 @@ class MainActivity : Activity() {
         val input = EditText(this).apply { hint = "의심스러운 문자·메신저 내용을 붙여넣으세요"; minLines = 3; gravity = android.view.Gravity.TOP; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE }
         root.addView(input)
         root.addView(Button(this).apply { text = "점검하기"; setOnClickListener { check(input.text.toString()) } })
+        val examples = listOf(
+            "검찰 수사관입니다. 귀하의 계좌가 대포통장으로 사용되었습니다. 지금 바로 안전계좌로 이체하세요.",
+            "[CJ대한통운] 주소 불명으로 배송 보류. 확인: http://cj-logis.top/a1 오늘까지 미확인시 반송",
+            "엄마 나 폰 액정 깨져서 수리 맡겼어. 이 번호로 문자 줘. 급하게 상품권 좀 사줘",
+            "오늘 저녁 7시에 만나자. 늦지 않게 와",
+        )
+        var ex = 0
+        root.addView(Button(this).apply { text = "예시 문장 넣기 (사기 3개 + 정상 1개)"; setOnClickListener { input.setText(examples[ex++ % examples.size]); check(input.text.toString()) } })
+        root.addView(Button(this).apply {
+            text = "경고 알림 시험 (알림이 뜨는지 확인)"
+            setOnClickListener {
+                val r = Store.engine(this@MainActivity).analyze(examples[0])
+                Notifier.show(this@MainActivity, "시험", r)
+                Toast.makeText(this@MainActivity, "알림이 안 보이면 알림 권한과 알림 채널을 확인하세요", Toast.LENGTH_LONG).show()
+            }
+        })
         result = tv(""); root.addView(result)
 
         root.addView(tv("최근 경고", 18f, true))
