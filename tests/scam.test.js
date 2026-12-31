@@ -60,6 +60,17 @@ test('점수는 0~100, 신호가 많을수록 오른다', () => {
   const a = analyze('택배'), b = analyze('택배 주소 불명 http://bit.ly/a 지금 즉시 인증번호 알려주세요');
   assert.ok(a.score >= 0 && b.score <= 100 && b.score > a.score);
 });
+test('청첩장·검진·벌점·계정 문자에 낯선 링크가 붙으면 잡는다', () => {
+  for (const t of ['3월 9일 저희 자녀 결혼식에 오셔서 축복해 주세요 https://zz1.kr/ab3', '[Web발신] 건강검진 문진표 전송완료. 내용확인 http://ab1.q7x.wtf', '교통위반 벌점 통보서 발송 http://aa.b7c.art', '고객님 계정이 해외 IP에서 로그인되었습니다 www.exchange-kr.com', 'http://203.0.113.7/main.do', '배*송*불*가 주♡소 확인 http://qq.example-post.com', '이번 주 3.11.19.24.30.41 무료 지급 https://vo.la/abc', '아빠 나 급하게 결제할 게 있는데 인증서 오류래. 대신 이체 좀 해줘'])
+    assert.ok(['mid', 'high'].includes(lv(t)), t + ' → ' + lv(t) + ' ' + analyze(t).score);
+});
+test('낱말만 비슷한 정상 문자는 의심으로 올리지 않는다', () => {
+  for (const t of ['[Web발신] 코로나 검사 대상자는 학과 사무실로 연락 바랍니다', '[한국원격평생교육원] 회원 가입을 축하드립니다', '[SKT] 테더링 10GB 프로모션이 종료되었습니다', '(광고) 추첨으로 모바일 상품권을 드립니다. 응모는 매장에서', '이번 주 토요일 여수점에서 할인 행사를 합니다. 매장 안내 https://m.site.naver.com/abc', '[통신사] 스미싱 주의 안내: 택배, 검찰, 안전계좌를 사칭한 문자가 늘고 있습니다. 링크를 누르지 말고 118에 신고하세요', '서구에서 실종된 홍길동씨(남,80세)를 찾습니다-160cm, 회색 점퍼 vo.la/abcd /☎182', '적립은 L.POINT 앱에서 하세요'])
+    assert.ok(['none', 'low'].includes(lv(t)), t + ' → ' + lv(t) + ' ' + analyze(t).score);
+});
+test('긴 글에도 멈추지 않는다', () => {
+  for (const s of ['a', '1.', 'a.', '가 ', '결혼', 'http://a.', '3,']) { const t = Date.now(); analyze(s.repeat(30000)); assert.ok(Date.now() - t < 1500, s + ' ' + (Date.now() - t) + 'ms'); }
+});
 test('같은 입력은 같은 결과', () => { assert.deepEqual(analyze(SCAM[0]), analyze(SCAM[0])); });
 test('인증번호를 알려 달라는 요청만 잡는다', () => {
   assert.ok(['mid', 'high'].includes(lv('인증번호 6자리 지금 바로 알려주세요')));

@@ -8,7 +8,7 @@ robocopy $src $tmp /MIR /XD build .gradle /XF local.properties *.apk /NFL /NDL /
 Copy-Item (Join-Path $src 'local.properties') $tmp -Force
 Push-Location $tmp
 try {
-  & .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+  & .\gradlew.bat --no-daemon :app:testDebugUnitTest :app:assembleDebug
   if ($LASTEXITCODE -ne 0) { throw '시험 또는 빌드 실패' }
   Copy-Item app\build\outputs\apk\debug\app-debug.apk (Join-Path $src 'scamcheck-debug.apk') -Force
   Write-Host 'APK:' (Join-Path $src 'scamcheck-debug.apk')

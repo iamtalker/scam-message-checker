@@ -5,9 +5,15 @@ const fs = require('fs'), path = require('path');
 const S = require('../scam.js');
 const root = path.join(__dirname, '..', 'android', 'app', 'src');
 const rules = {
-  signals: S.SIGNALS.map(s => ({ id: s.id, name: s.name, w: s.w, pattern: s.re.source, ignoreCase: s.re.ignoreCase, why: s.why })),
+  signals: S.SIGNALS.map(s => ({ id: s.id, name: s.name, w: s.w, link: !!s.link, pattern: s.re.source, ignoreCase: s.re.ignoreCase, why: s.why })),
   shorteners: S.SHORTENERS,
+  trusted: S.TRUSTED,
+  openHosts: S.OPEN_HOSTS.source,
   riskyTld: S.RISKY_TLD.source,
+  bareTld: S.BARE_TLD.source,
+  combo: S.COMBO,
+  warning: S.WARNING.source,
+  missing: S.MISSING.source,
   brands: S.BRANDS,
   advice: S.ADVICE,
 };
