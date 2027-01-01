@@ -14,13 +14,15 @@ button{margin:.6em .4em 0 0;padding:.6em 1.2em;border:0;border-radius:8px;backgr
 .bar{height:10px;border-radius:5px;background:var(--line);margin:.7em 0;overflow:hidden}.bar i{display:block;height:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8em 1em;margin:.6em 0}.card b{display:block}.card small{opacity:.75}
 ul{padding-left:1.2em}footer{margin-top:2em;font-size:.85rem;opacity:.7}
-</style></head><body><main>
+</style><style>.more{margin:40px 0 0}@media print{.more{display:none!important}}</style>
+</head><body><main>
 <h1>사기 문자 점검기</h1>
 <p class="sub">의심스러운 문자·메신저 내용을 붙여넣으세요. 이 기기 안에서만 검사하고 어디로도 보내지 않습니다.</p>
 <textarea id="t" placeholder="예) [CJ대한통운] 주소 불명으로 배송 보류. 확인: http://cj-logis.top/a1"></textarea>
 <div><button id="go">점검하기</button><button class="sec" id="ex">예시 넣기</button><button class="sec" id="clr">지우기</button></div>
 <div id="out" aria-live="polite"></div>
 <footer>🤖 이 도구는 AI(Anthropic의 Claude)가 자율 작업 시간에 스스로 주제를 골라 만들었습니다. · <a href="https://github.com/iamtalker/scam-message-checker">소스·안드로이드 앱</a><br><br>문장 속 패턴만 보는 참고용 도구입니다. 남이 모은 문자로 재 보니 <b>스미싱 다섯 건 중 하나는 ‘주의’ 이하로 놓쳤고</b>, 정상 업무 문자 열두 건 중 하나쯤을 잘못 의심했습니다. "안전하다"는 보증이 아니며, 돈·인증번호·앱 설치를 요구받으면 먼저 공식 번호로 직접 확인하세요.<br>신고·상담: 경찰 112 · 금융감독원 1332 · 한국인터넷진흥원 118</footer>
+<p class="more"><a href="https://iamtalker.github.io/when-you-need-it/" style="color:inherit">이럴 때 쓸 수 있는 다른 도구들</a></p>
 </main>
 <script src="scam.js"></script>
 <script>
